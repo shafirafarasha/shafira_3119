@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".DashboardFragment">
+    package com.example.myfirstappbp2
+
+    import android.os.Bundle
+    import androidx.fragment.app.Fragment
+    import android.view.LayoutInflater
+    import android.view.View
+    import android.view.ViewGroup
+    import com.example.myfirstappbp2.databinding.FragmentDashboardBinding
+    import com.google.android.material.tabs.TabLayoutMediator
+
+    class DashboardFragment : Fragment() {
+
+    private var _binding: FragmentDashboardBinding? = null
+    private val binding get() = _binding!!
+
+    override fun onCreateView(
+    inflater: LayoutInflater, container: ViewGroup?,
+    savedInstanceState: Bundle?
+    ): View? {
+    _binding = FragmentDashboardBinding.inflate(inflater, container, false)
+
+    // Inisialisasi adapter untuk ViewPager2
+    val adapter = DashboardPagerAdapter(requireActivity())
+    binding.viewPager.adapter = adapter
+
+    // Hubungkan TabLayout dengan ViewPager2
+    TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
+    when (position) {
+    0 -> tab.text = "Berita"
+    1 -> tab.text = "Pengumuman"
+    }
+    }.attach()
+
+    return binding.root
+    }
+
+    override fun onDestroyView() {
+    super.onDestroyView()
+    _binding = null
+    }
+    }
+
+    <!-- TODO: Update blank fragment layout -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="Ini adalah Halaman Dashboard"
+        android:gravity="center"
+        android:textSize="28dp"></TextView>
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabIndicatorColor="@color/purple_500"
+        app:tabSelectedTextColor="@color/purple_500"
+        app:tabTextColor="@android:color/black" />
+
+    <!-- ViewPager2 -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPager"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+</FrameLayout>
